@@ -22,7 +22,7 @@ import { ImageLightboxDialog, ReasonDialog } from '../../components/ActionDialog
 import { useAuth } from '../../contexts/useAuth'
 import { resolveUploadUrl } from '../../services/apiClient'
 import { itemService } from '../../services/itemService'
-import { getItemThumbnail, formatDateTime } from '../../utils/itemImageHelper'
+import { getItemThumbnail, handleItemImageError, formatDateTime } from '../../utils/itemImageHelper'
 import bannerMascot from '../../assets/dashboard/banner-staff-mascot.png'
 import '../admin/AdminDashboard.css'
 import './StaffDashboard.css'
@@ -306,7 +306,7 @@ export default function ItemModerationPage() {
                           else setSelectedIds((prev) => prev.filter((id) => id !== item.id))
                         }}
                       />
-                      <img src={getItemThumbnail(item)} alt={item.title} className="m02-card-thumb" />
+                      <img src={getItemThumbnail(item)} alt={item.title} className="m02-card-thumb" onError={handleItemImageError} />
                       <div className="m02-card-info">
                         <div className="m02-card-header-row">
                           <span className={`m01-type-badge ${item.itemType === 'FOUND' ? 'm01-type-found' : 'm01-type-lost'}`}>
@@ -406,6 +406,7 @@ export default function ItemModerationPage() {
                   <div className="m02-main-image-box">
                     <img
                       src={mainDetailImg}
+                      onError={handleItemImageError}
                       alt={selectedItem.title}
                       className="m02-main-image"
                       style={{ cursor: 'pointer' }}
@@ -419,6 +420,7 @@ export default function ItemModerationPage() {
                           key={img.id}
                           src={resolveUploadUrl(img.storageUrl)}
                           alt=""
+                          onError={handleItemImageError}
                           className={`m02-sub-thumb ${activeImageIdx === idx ? 'active' : ''}`}
                           onClick={() => setActiveImageIdx(idx)}
                         />

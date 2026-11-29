@@ -184,6 +184,11 @@
   flex-shrink: 0;
 }
 
+.a03-cat-icon-img {
+  display: block;
+  object-fit: contain;
+}
+
 .cat-icon-brown {
   background-color: #EFEBE2;
   color: #8B6914;

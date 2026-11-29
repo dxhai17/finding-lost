@@ -20,7 +20,7 @@ import PortalShell from '../../components/PortalShell'
 import { useAuth } from '../../contexts/useAuth'
 import { adminService } from '../../services/adminService'
 import { itemService } from '../../services/itemService'
-import { getItemThumbnail, formatDateTime } from '../../utils/itemImageHelper'
+import { getItemThumbnail, handleItemImageError, formatDateTime } from '../../utils/itemImageHelper'
 import {
   AUDIT_ACTION_META,
   PUBLICATION_BADGE_MAP,
@@ -404,7 +404,7 @@ export default function AdminDashboardPage() {
                       <td style={{ color: '#7B8B82' }}>{item.id}</td>
                       <td>
                         <Link to={`/items/${item.id}`} className="a01-item-cell" style={{ textDecoration: 'none', color: 'inherit' }}>
-                          <img src={getItemThumbnail(item)} alt="" className="a01-thumb-img" />
+                          <img src={getItemThumbnail(item)} alt="" className="a01-thumb-img" onError={handleItemImageError} />
                           <span className="a01-item-title">{item.title}</span>
                         </Link>
                       </td>

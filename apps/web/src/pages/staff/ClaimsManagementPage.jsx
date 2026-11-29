@@ -24,7 +24,7 @@ import { ImageLightboxDialog, ReasonDialog } from '../../components/ActionDialog
 import { useAuth } from '../../contexts/useAuth'
 import { resolveUploadUrl } from '../../services/apiClient'
 import { claimService } from '../../services/claimService'
-import { getItemThumbnail, formatDateTime } from '../../utils/itemImageHelper'
+import { getItemThumbnail, handleItemImageError, formatDateTime } from '../../utils/itemImageHelper'
 import bannerMascot from '../../assets/dashboard/banner-staff-mascot.png'
 import '../admin/AdminDashboard.css'
 import './StaffDashboard.css'
@@ -273,7 +273,7 @@ export default function ClaimsManagementPage() {
                           else setSelectedIds((prev) => prev.filter((id) => id !== claim.id))
                         }}
                       />
-                      <img src={getItemThumbnail(claim.item)} alt={claim.item?.title || ''} className="m02-card-thumb" />
+                      <img src={getItemThumbnail(claim.item)} alt={claim.item?.title || ''} className="m02-card-thumb" onError={handleItemImageError} />
                       <div className="m03-claim-info">
                         <div className="m03-claim-top-row">
                           <span className="m03-claim-code">CLM-{claim.id}</span>
@@ -403,7 +403,7 @@ export default function ClaimsManagementPage() {
                     <span>Tin nhặt được liên quan</span>
                   </div>
                   <div className="m03-linked-item-card">
-                    <img src={getItemThumbnail(selectedClaim.item)} alt={selectedClaim.item?.title || ''} className="m03-linked-thumb" />
+                    <img src={getItemThumbnail(selectedClaim.item)} alt={selectedClaim.item?.title || ''} className="m03-linked-thumb" onError={handleItemImageError} />
                     <div className="m03-linked-info">
                       <div className="m03-linked-header">
                         <span className="m01-type-badge m01-type-found">{selectedClaim.item?.itemType || 'FOUND'}</span>

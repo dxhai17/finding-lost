@@ -21,7 +21,7 @@ import { ImageLightboxDialog, ReasonDialog } from '../../components/ActionDialog
 import { useAuth } from '../../contexts/useAuth'
 import { resolveUploadUrl } from '../../services/apiClient'
 import { claimService } from '../../services/claimService'
-import { getItemThumbnail, formatDateTime } from '../../utils/itemImageHelper'
+import { getItemThumbnail, handleItemImageError, formatDateTime } from '../../utils/itemImageHelper'
 import bannerMascot from '../../assets/dashboard/banner-handover-mascot.png'
 import '../admin/AdminDashboard.css'
 import './StaffDashboard.css'
@@ -300,7 +300,7 @@ export default function ClaimVerificationHandoverPage() {
                     <span>Tin đăng liên quan</span>
                   </div>
                   <div className="m04-linked-item-box">
-                    <img src={getItemThumbnail(claim.item)} alt={claim.item?.title || ''} className="m04-linked-thumb" />
+                    <img src={getItemThumbnail(claim.item)} alt={claim.item?.title || ''} className="m04-linked-thumb" onError={handleItemImageError} />
                     <div className="m04-linked-right">
                       <div className="m04-linked-title-row">
                         <span className="m01-type-badge m01-type-found" style={{ width: 'fit-content' }}>

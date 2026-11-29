@@ -10,7 +10,7 @@ import { useAuth } from '../../contexts/useAuth'
 import { adminService } from '../../services/adminService'
 import { itemService } from '../../services/itemService'
 import { claimService } from '../../services/claimService'
-import { getItemThumbnail, formatDateTime } from '../../utils/itemImageHelper'
+import { getItemThumbnail, handleItemImageError, formatDateTime } from '../../utils/itemImageHelper'
 import { buildDailyItemSeries } from '../../utils/dashboardHelper'
 import bannerMascot from '../../assets/dashboard/banner-staff-mascot.png'
 import '../admin/AdminDashboard.css'
@@ -374,7 +374,7 @@ export default function StaffDashboardPage() {
               ) : (
                 displayItems.map((item) => (
                   <div key={item.id} className="m01-review-item">
-                    <img src={getItemThumbnail(item)} alt={item.title} className="m01-review-thumb" />
+                    <img src={getItemThumbnail(item)} alt={item.title} className="m01-review-thumb" onError={handleItemImageError} />
                     <div className="m01-review-info">
                       <div className="m01-review-headline">
                         <span className={`m01-type-badge ${item.itemType === 'FOUND' ? 'm01-type-found' : 'm01-type-lost'}`}>
@@ -450,7 +450,7 @@ export default function StaffDashboardPage() {
               ) : (
                 pendingClaims.slice(0, 3).map((claim) => (
                   <div key={claim.id} className="m01-claim-item">
-                    <img src={getItemThumbnail(claim.item)} alt={claim.item?.title || ''} className="m01-claim-thumb" />
+                    <img src={getItemThumbnail(claim.item)} alt={claim.item?.title || ''} className="m01-claim-thumb" onError={handleItemImageError} />
                     <div className="m01-claim-info">
                       <span className="m01-claim-title">Yêu cầu: {claim.item?.title || `#${claim.itemId}`}</span>
                       <div className="m01-claim-detail">

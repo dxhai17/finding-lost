@@ -74,9 +74,15 @@
 /* ---------------- Main Content 2 Columns ---------------- */
 .p02-content-grid {
   display: grid;
-  grid-template-columns: 260px 1fr;
+  grid-template-columns: minmax(0, 1fr) 280px;
   gap: 20px;
   align-items: start;
+}
+
+/* Cột bộ lọc nằm bên phải và dính khi cuộn */
+.p02-content-grid > .p02-filter-card {
+  position: sticky;
+  top: 16px;
 }
 
 /* ---------------- Left Column: Filter Sidebar ---------------- */
@@ -403,10 +409,278 @@
   gap: 4px;
 }
 
-/* Pagination Row */
-.p02-pagination-wrap {
-  display: flex;
-  justify-content: center;
-  padding-top: 10px;
+
+
+/* ==========================================================================
+   Danh sách tin (hàng ngang) + phân trang + responsive
+   ========================================================================== */
+.p02-results-col {
+  min-width: 0;
 }
 
+.p02-filter-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.p02-btn-close-filter,
+.p02-btn-toggle-filter {
+  display: none;
+}
+
+.p02-filter-tabs-row {
+  flex-wrap: wrap;
+}
+
+.p02-cards-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.p02-list-card {
+  display: flex;
+  align-items: stretch;
+  gap: 14px;
+  padding: 12px;
+  background-color: #FFFFFF;
+  border: 1px solid #ECE7DE;
+  border-radius: 14px;
+  box-shadow: 0 1px 4px rgba(52, 68, 59, 0.03);
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.p02-list-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(52, 68, 59, 0.08);
+}
+
+.p02-list-card-img {
+  flex: 0 0 112px;
+  width: 112px;
+  height: 112px;
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: #F8EFE3;
+  border: 1px solid #F0ECE4;
+}
+
+.p02-list-card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.p02-list-card-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.p02-list-card-badges {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.p02-list-card-hidden {
+  font-size: 10px;
+  font-weight: 700;
+  background: #374151;
+  color: #FFFFFF;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.p02-list-card-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  color: #233329;
+  line-height: 1.35;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.p02-list-card .p02-card-meta-box {
+  font-size: 12.5px;
+  gap: 4px;
+}
+
+.p02-list-card .p02-card-meta-line span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.p02-list-card .p02-card-meta-line svg {
+  flex-shrink: 0;
+}
+
+/* Pagination */
+.p02-pagination-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 16px 0 4px;
+}
+
+.p02-page-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 36px;
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid #DED8CC;
+  border-radius: 8px;
+  background-color: #FFFFFF;
+  color: #3E4D45;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.p02-page-btn:hover:not(:disabled):not(.active) {
+  background-color: #F2F8F4;
+  border-color: #28543B;
+}
+
+.p02-page-btn.active {
+  background-color: #28543B;
+  border-color: #28543B;
+  color: #FFFFFF;
+  cursor: default;
+}
+
+.p02-page-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.p02-page-gap {
+  min-width: 20px;
+  text-align: center;
+  color: #8B9E94;
+}
+
+/* ---------------- Tablet & Mobile: bộ lọc thu gọn, mở bằng nút góc phải ---------------- */
+@media (max-width: 960px) {
+  .p02-main {
+    padding: 16px 20px 40px 20px;
+  }
+
+  .p02-content-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .p02-content-grid > .p02-filter-card {
+    position: static;
+    order: -1;
+    display: none;
+  }
+
+  .p02-content-grid > .p02-filter-card.open {
+    display: flex;
+  }
+
+  .p02-results-top-header {
+    gap: 10px;
+  }
+
+  .p02-btn-toggle-filter {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: auto;
+    padding: 7px 14px;
+    border: 1px solid #28543B;
+    border-radius: 8px;
+    background-color: #FFFFFF;
+    color: #28543B;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .p02-btn-toggle-filter[aria-expanded='true'] {
+    background-color: #28543B;
+    color: #FFFFFF;
+  }
+
+  .p02-btn-close-filter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    color: #55685E;
+    cursor: pointer;
+    padding: 2px;
+  }
+}
+
+@media (max-width: 700px) {
+  .p02-banner-card {
+    padding: 18px 20px;
+  }
+
+  .p02-banner-graphic {
+    display: none;
+  }
+
+  .p02-banner-title {
+    font-size: 22px;
+  }
+}
+
+@media (max-width: 520px) {
+  .p02-main {
+    padding: 12px 14px 32px 14px;
+    gap: 14px;
+  }
+
+  .p02-list-card {
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .p02-list-card-img {
+    flex-basis: 84px;
+    width: 84px;
+    height: 84px;
+  }
+
+  .p02-list-card-title {
+    font-size: 14px;
+  }
+
+  .p02-list-card .p02-card-meta-box {
+    font-size: 12px;
+  }
+
+  .p02-page-btn-text {
+    display: none;
+  }
+
+  .p02-page-btn {
+    min-width: 34px;
+    height: 34px;
+    padding: 0 8px;
+  }
+}

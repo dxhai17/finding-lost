@@ -19,7 +19,7 @@ import { adminService } from '../../services/adminService'
 import { formatShortDate, formatDateTime } from '../../utils/itemImageHelper'
 import { AUDIT_ACTION_META } from '../../utils/dashboardHelper'
 import bannerMascot from '../../assets/dashboard/banner-campus-mascot.png'
-import avatarDefault from '../../assets/users/avatar-chien.png'
+import { getUserAvatar, getUserAvatarClass } from '../../utils/userAvatar'
 import './AuditLog.css'
 import '../admin/AdminDashboard.css'
 
@@ -308,7 +308,7 @@ export default function AuditLogPage() {
                         </td>
                         <td>
                           <div className="a04-actor-cell">
-                            <img src={avatarDefault} alt={log.actor?.fullName || ''} className="a04-actor-avatar" />
+                            <img src={getUserAvatar(log.actor?.fullName)} alt={log.actor?.fullName || ''} className={`a04-actor-avatar ${getUserAvatarClass(log.actor?.fullName)}`} />
                             <span className="a04-actor-name">{log.actor?.fullName}</span>
                           </div>
                         </td>
@@ -428,7 +428,7 @@ export default function AuditLogPage() {
                         <span className="a04-detail-actor-name">{selectedLog.actor?.fullName}</span>
                         <span className="a04-detail-actor-email">{selectedLog.actor?.email}</span>
                       </div>
-                      <img src={avatarDefault} alt={selectedLog.actor?.fullName || ''} className="a04-detail-actor-avatar" />
+                      <img src={getUserAvatar(selectedLog.actor?.fullName)} alt={selectedLog.actor?.fullName || ''} className={`a04-detail-actor-avatar ${getUserAvatarClass(selectedLog.actor?.fullName)}`} />
                     </div>
                   </div>
                   <div className="a04-field-row">

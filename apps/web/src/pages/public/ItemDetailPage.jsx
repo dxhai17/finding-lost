@@ -12,7 +12,7 @@ import { useAuth } from '../../contexts/useAuth'
 import { resolveUploadUrl } from '../../services/apiClient'
 import { itemService } from '../../services/itemService'
 import { claimService } from '../../services/claimService'
-import { getItemThumbnail, formatShortDate, formatDateTime } from '../../utils/itemImageHelper'
+import { getItemThumbnail, handleItemImageError, formatShortDate, formatDateTime } from '../../utils/itemImageHelper'
 import claimBoxMascot from '../../assets/mascot/04_thung_do_hop_do.svg'
 import './Home.css'
 import './ExploreItems.css'
@@ -647,7 +647,7 @@ export default function ItemDetailPage() {
             <div className="p03-main-card">
               <div className="p03-gallery-col">
                 <div className="p03-main-photo-wrap" style={{ position: 'relative' }}>
-                  <img src={mainPhotoSrc} alt={item.title} className="p03-main-photo" style={{ objectFit: 'cover' }} />
+                  <img src={mainPhotoSrc} alt={item.title} className="p03-main-photo" style={{ objectFit: 'cover' }} onError={handleItemImageError} />
                   <button
                     type="button"
                     onClick={() => setLightboxUrl(mainPhotoSrc)}
@@ -694,6 +694,7 @@ export default function ItemDetailPage() {
                         <img
                           src={resolveUploadUrl(img.storageUrl)}
                           alt=""
+                          onError={handleItemImageError}
                           style={{ objectFit: 'cover', width: '100%', height: '100%', display: 'block' }}
                         />
                       </div>
@@ -1068,7 +1069,7 @@ export default function ItemDetailPage() {
                   </div>
 
                   <div className="p02-card-img-box">
-                    <img src={getItemThumbnail(rel)} alt={rel.title} />
+                    <img src={getItemThumbnail(rel)} alt={rel.title} onError={handleItemImageError} />
                   </div>
 
                   <h3 className="p02-card-item-title">{rel.title}</h3>
