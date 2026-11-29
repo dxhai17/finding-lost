@@ -1,14 +1,11 @@
-const fs = require('fs');
 const pool = require('../config/db');
+const { removeUploadedFiles, removeByPublicUrl } = require('../services/storage.service');
 
 const isStaff = (user) => user && ['ADMIN', 'MODERATOR'].includes(user.role);
 
+// Xóa ảnh vừa upload lên Supabase Storage khi request bị từ chối / lỗi
 const cleanupUploadedFiles = (files = []) => {
-  for (const file of files) {
-    if (file && file.path) {
-      fs.unlink(file.path, () => {});
-    }
-  }
+  removeUploadedFiles(files);
 };
 
 const formatProofRow = (row) => ({
@@ -238,7 +235,7 @@ const createClaim = async (req, res) => {
     }
 
     for (const file of uploadedFiles) {
-      const storageUrl = `/uploads/proofs/${file.filename}`;
+      const storageUrl = file.storageUrl;
       await client.query(
         `
         INSERT INTO claim_proofs (claim_id, proof_type, proof_content)

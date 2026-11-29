@@ -1,16 +1,11 @@
-const fs = require('fs');
-const path = require('path');
 const pool = require('../config/db');
-const { UPLOAD_DIR } = require('../middlewares/upload.middleware');
+const { removeUploadedFiles, removeByPublicUrl } = require('../services/storage.service');
 
 const isStaff = (user) => user && ['ADMIN', 'MODERATOR'].includes(user.role);
 
+// Xóa ảnh vừa upload lên Supabase Storage khi request bị từ chối / lỗi
 const cleanupUploadedFiles = (files = []) => {
-  for (const file of files) {
-    if (file && file.path) {
-      fs.unlink(file.path, () => {});
-    }
-  }
+  removeUploadedFiles(files);
 };
 
 const formatImageRow = (row) => ({
@@ -466,7 +461,7 @@ const createItem = async (req, res) => {
     // Nếu có ảnh upload kèm theo thì lưu vào bảng item_images
     for (let idx = 0; idx < uploadedFiles.length; idx++) {
       const file = uploadedFiles[idx];
-      const storageUrl = `/uploads/items/${file.filename}`;
+      const storageUrl = file.storageUrl;
       await client.query(
         `
         INSERT INTO item_images (item_id, storage_url, visibility, sort_order)
@@ -622,7 +617,7 @@ const uploadItemImages = async (req, res) => {
 
     const insertedImages = [];
     for (const file of uploadedFiles) {
-      const storageUrl = `/uploads/items/${file.filename}`;
+      const storageUrl = file.storageUrl;
       const imgRes = await client.query(
         `
         INSERT INTO item_images (item_id, storage_url, visibility, sort_order)
@@ -727,10 +722,7 @@ const deleteItemImage = async (req, res) => {
     }
 
     const storageUrl = deleteRes.rows[0].storage_url;
-    if (storageUrl && storageUrl.startsWith('/uploads/items/')) {
-      const filename = path.basename(storageUrl);
-      fs.unlink(path.join(UPLOAD_DIR, filename), () => {});
-    }
+    removeByPublicUrl(storageUrl);
 
     return res.status(200).json({
       success: true,
