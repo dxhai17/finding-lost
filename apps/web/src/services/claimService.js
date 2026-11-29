@@ -1,15 +1,17 @@
 import apiClient, { getApiErrorMessage } from './apiClient'
+import { compressImages } from '../utils/imageCompress'
 
 export const claimService = {
   async createClaim(itemId, { proofType = 'DESCRIPTION', proofContent = '', files = [] }) {
     try {
       if (files && files.length > 0) {
+        const compressedFiles = await compressImages(files)
         const formData = new FormData()
         formData.append('proofType', proofType)
         if (proofContent && proofContent.trim()) {
           formData.append('proofContent', proofContent.trim())
         }
-        files.forEach((file) => {
+        compressedFiles.forEach((file) => {
           formData.append('proofImages', file)
         })
         const res = await apiClient.post(`/items/${itemId}/claims`, formData)

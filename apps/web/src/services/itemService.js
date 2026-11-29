@@ -1,4 +1,5 @@
 import apiClient, { getApiErrorMessage } from './apiClient'
+import { compressImages } from '../utils/imageCompress'
 
 export const itemService = {
   async checkHealth() {
@@ -57,13 +58,14 @@ export const itemService = {
   async createItem({ files = [], ...fields }) {
     try {
       if (files && files.length > 0) {
+        const compressedFiles = await compressImages(files)
         const formData = new FormData()
         Object.entries(fields).forEach(([key, val]) => {
           if (val !== undefined && val !== null) {
             formData.append(key, String(val))
           }
         })
-        files.forEach((file) => {
+        compressedFiles.forEach((file) => {
           formData.append('images', file)
         })
         const res = await apiClient.post('/items', formData)
@@ -79,9 +81,10 @@ export const itemService = {
 
   async uploadItemImages(itemId, files, visibility = 'PUBLIC') {
     try {
+      const compressedFiles = await compressImages(files)
       const formData = new FormData()
       formData.append('visibility', visibility)
-      files.forEach((file) => {
+      compressedFiles.forEach((file) => {
         formData.append('images', file)
       })
       const res = await apiClient.post(`/items/${itemId}/images`, formData)
