@@ -7,7 +7,7 @@ import {
 import PublicHeader from '../../components/PublicHeader'
 import { useAuth } from '../../contexts/useAuth'
 import { itemService } from '../../services/itemService'
-import { getItemThumbnail, formatShortDate } from '../../utils/itemImageHelper'
+import { getItemThumbnail, handleItemImageError, formatShortDate } from '../../utils/itemImageHelper'
 import heroCampusMascot from '../../assets/home/hero-campus-mascot.png'
 import iconLostBackpack from '../../assets/svg/icons/lost-icon.png'
 import iconFoundBox from '../../assets/svg/icons/found.png'
@@ -270,7 +270,7 @@ export default function HomePage() {
                   </div>
 
                   <div className="p01-card-image-box">
-                    <img src={getItemThumbnail(item)} alt={item.title} />
+                    <img src={getItemThumbnail(item)} alt={item.title} onError={handleItemImageError} />
                   </div>
 
                   <h3 className="p01-card-title">{item.title}</h3>

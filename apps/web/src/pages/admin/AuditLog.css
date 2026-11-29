@@ -498,3 +498,11 @@
   line-height: 1.5;
 }
 
+
+/* Avatar mặc định (user.svg): thu nhỏ vào giữa khung, không cắt */
+.is-default-avatar {
+  object-fit: contain;
+  padding: 15%;
+  box-sizing: border-box;
+  background-color: #E8F5E9;
+}

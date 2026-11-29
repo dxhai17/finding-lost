@@ -26,7 +26,7 @@ import { useAuth } from '../../contexts/useAuth'
 import { adminService } from '../../services/adminService'
 import { formatShortDate, formatDateTime } from '../../utils/itemImageHelper'
 import bannerMascot from '../../assets/dashboard/banner-campus-mascot.png'
-import avatarDetailDefault from '../../assets/users/avatar-detail-chien.png'
+import { getUserAvatar, getUserAvatarClass } from '../../utils/userAvatar'
 import './AdminDashboard.css'
 import './UserManagement.css'
 
@@ -339,7 +339,7 @@ export default function UserManagementPage() {
                         <td style={{ color: '#7B8B82' }}>{user.id}</td>
                         <td>
                           <div className="a02-user-cell">
-                            <img src={avatarDetailDefault} alt="" className="a02-user-avatar" />
+                            <img src={getUserAvatar(user.fullName)} alt="" className={`a02-user-avatar ${getUserAvatarClass(user.fullName)}`} />
                             <div className="a02-user-names">
                               <span className="a02-name-txt">{user.fullName}</span>
                               {user.studentId && <span className="a02-id-txt">{user.studentId}</span>}
@@ -459,7 +459,7 @@ export default function UserManagementPage() {
                   </div>
 
                   <div className="a02-detail-profile-center">
-                    <img src={avatarDetailDefault} alt="" className="a02-detail-avatar-lg" />
+                    <img src={getUserAvatar(selectedUser.fullName)} alt="" className={`a02-detail-avatar-lg ${getUserAvatarClass(selectedUser.fullName)}`} />
                     <span className="a02-detail-name">{selectedUser.fullName}</span>
                     <span className="a02-detail-status-pill">
                       <span className={selectedUser.status === 'ACTIVE' ? 'a02-status-dot-green' : 'a02-status-dot-red'} />

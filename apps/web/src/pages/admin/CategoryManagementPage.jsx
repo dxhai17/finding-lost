@@ -16,63 +16,34 @@ import {
 import PortalShell from '../../components/PortalShell'
 import { useAuth } from '../../contexts/useAuth'
 import { adminService } from '../../services/adminService'
+import walletIcon from '../../assets/svg/icons/wallet.svg'
+import electronicDeviceIcon from '../../assets/svg/icons/electronic-device.svg'
+import idCardIcon from '../../assets/svg/icons/id-card.svg'
+import backpackIcon from '../../assets/svg/icons/backpack.svg'
+import categoryIcon from '../../assets/svg/icons/category.svg'
 import bannerMascot from '../../assets/dashboard/banner-campus-mascot.png'
 import '../admin/AdminDashboard.css'
 import './CategoryManagement.css'
 
 const PAGE_SIZE = 8
 
-function inferCategoryVisual(slug = '') {
-  if (slug.includes('vi')) return { iconColor: 'cat-icon-brown', iconType: 'wallet' }
-  if (slug.includes('dien-tu') || slug.includes('dien-thoai')) return { iconColor: 'cat-icon-cyan', iconType: 'electronics' }
-  if (slug.includes('balo') || slug.includes('tui')) return { iconColor: 'cat-icon-purple', iconType: 'backpack' }
-  if (slug.includes('sach') || slug.includes('tai-lieu')) return { iconColor: 'cat-icon-teal', iconType: 'book' }
-  if (slug.includes('the') || slug.includes('giay-to')) return { iconColor: 'cat-icon-red', iconType: 'card' }
-  if (slug.includes('ca-nhan')) return { iconColor: 'cat-icon-pink', iconType: 'personal' }
-  return { iconColor: 'cat-icon-grey', iconType: 'other' }
+// Mỗi danh mục (theo slug trong database) dùng đúng 1 icon SVG; danh mục mới/không khớp dùng category.svg
+const CATEGORY_VISUALS = {
+  'vi-tien-bop': { iconColor: 'cat-icon-brown', icon: walletIcon },
+  'thiet-bi-dien-tu': { iconColor: 'cat-icon-cyan', icon: electronicDeviceIcon },
+  'the-giay-to': { iconColor: 'cat-icon-red', icon: idCardIcon },
+  'balo-tui-xach': { iconColor: 'cat-icon-purple', icon: backpackIcon },
+  'chia-khoa-khac': { iconColor: 'cat-icon-grey', icon: categoryIcon },
 }
 
-function CategoryIcon({ type }) {
-  switch (type) {
-    case 'wallet':
-      return (
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4" /><path d="M3 5v14a2 2 0 0 0 2 2h16v-5" /><path d="M18 12a2 2 0 0 0 0 4h4v-4Z" />
-        </svg>
-      )
-    case 'backpack':
-      return (
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M4 10a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z" /><path d="M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2" /><path d="M8 21v-5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v5" />
-        </svg>
-      )
-    case 'book':
-      return (
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
-        </svg>
-      )
-    case 'card':
-      return (
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <rect width="20" height="14" x="2" y="5" rx="2" /><line x1="2" x2="22" y1="10" y2="10" />
-        </svg>
-      )
-    case 'electronics':
-      return (
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <circle cx="12" cy="12" r="3" /><path d="M12 2v2" /><path d="M12 20v2" /><path d="m4.93 4.93 1.41 1.41" /><path d="m17.66 17.66 1.41 1.41" /><path d="M2 12h2" /><path d="M20 12h2" /><path d="m6.34 17.66-1.41 1.41" /><path d="m19.07 4.93-1.41 1.41" />
-        </svg>
-      )
-    case 'personal':
-      return (
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" />
-        </svg>
-      )
-    default:
-      return <LayoutGrid size={16} />
-  }
+const DEFAULT_CATEGORY_VISUAL = { iconColor: 'cat-icon-grey', icon: categoryIcon }
+
+function getCategoryVisual(slug = '') {
+  return CATEGORY_VISUALS[slug] || DEFAULT_CATEGORY_VISUAL
+}
+
+function CategoryIcon({ src, name }) {
+  return <img src={src} alt={name || ''} width={18} height={18} className="a03-cat-icon-img" />
 }
 
 export default function CategoryManagementPage() {
@@ -387,7 +358,7 @@ export default function CategoryManagementPage() {
                   </tr>
                 ) : (
                   pagedCategories.map((cat) => {
-                    const visual = inferCategoryVisual(cat.slug)
+                    const visual = getCategoryVisual(cat.slug)
                     const isSelected = mode === 'edit' && selectedCatId === cat.id
                     return (
                       <tr
@@ -400,7 +371,7 @@ export default function CategoryManagementPage() {
                         <td>
                           <div className="a03-category-cell">
                             <div className={`a03-cat-icon-wrapper ${visual.iconColor}`}>
-                              <CategoryIcon type={visual.iconType} />
+                              <CategoryIcon src={visual.icon} name={cat.name} />
                             </div>
                             <span className="a03-cat-name">{cat.name}</span>
                           </div>

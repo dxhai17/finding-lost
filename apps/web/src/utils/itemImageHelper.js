@@ -1,24 +1,22 @@
 import { resolveUploadUrl } from '../services/apiClient'
-import itemWallet from '../assets/explore/item-wallet.png'
-import itemAirpods from '../assets/explore/item-airpods.png'
-import itemCard from '../assets/explore/item-card.png'
-import itemBackpack from '../assets/explore/item-backpack.png'
-import itemKeys from '../assets/explore/item-keys.png'
+import placeholderImage from '../assets/mascot/13_buon.svg'
 
-const SLUG_IMAGE_MAP = {
-  'vi-tien-bop': itemWallet,
-  'thiet-bi-dien-tu': itemAirpods,
-  'the-giay-to': itemCard,
-  'balo-tui-xach': itemBackpack,
-  'chia-khoa-khac': itemKeys,
-}
+// Ảnh mặc định khi tin đăng chưa có ảnh hoặc ảnh bị lỗi / mất
+export const ITEM_PLACEHOLDER_IMAGE = placeholderImage
 
 export function getItemThumbnail(item) {
   if (item?.images && item.images.length > 0 && item.images[0].storageUrl) {
     return resolveUploadUrl(item.images[0].storageUrl)
   }
-  const slug = item?.category?.slug || ''
-  return SLUG_IMAGE_MAP[slug] || itemBackpack
+  return ITEM_PLACEHOLDER_IMAGE
+}
+
+// Dùng cho onError của <img>: ảnh tải lỗi (URL chết, file bị xóa) thì đổi sang ảnh mặc định
+export function handleItemImageError(event) {
+  const img = event.currentTarget
+  if (img.dataset.fallbackApplied) return
+  img.dataset.fallbackApplied = 'true'
+  img.src = ITEM_PLACEHOLDER_IMAGE
 }
 
 export function formatShortDate(isoString) {
