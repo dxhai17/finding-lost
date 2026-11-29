@@ -3,6 +3,7 @@ require('dotenv').config();
 
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
+  max: Number(process.env.DB_POOL_MAX) || 3, // Serverless: mỗi instance chỉ giữ ít kết nối
   ssl: {
     rejectUnauthorized: false // Bắt buộc phải có để kết nối qua SSL an toàn với Supabase
   }
