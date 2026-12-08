@@ -62,3 +62,7 @@ lerna-debug.log*
 uploads/
 !uploads/.gitkeep
 record-demo.mjs
+# Demo video pipeline (demo/): môi trường Python, file trung gian và video xuất ra
+demo/.venv/
+demo/work/
+demo/output/
