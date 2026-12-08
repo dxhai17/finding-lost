@@ -1,0 +1,17 @@
+{
+  "name": "school-lost-found-demo",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Pipeline quay video demo (Playwright + edge-tts + ffmpeg) cho School Lost & Found",
+  "type": "module",
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "tts": "node scripts/01-tts.mjs",
+    "record": "node scripts/02-record.mjs",
+    "render": "node scripts/03-render.mjs",
+    "all": "node scripts/01-tts.mjs && node scripts/02-record.mjs && node scripts/03-render.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.49.0"
+  }
+}
