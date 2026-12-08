@@ -26,7 +26,7 @@ import {
   PUBLICATION_BADGE_MAP,
   buildDailyItemSeries,
 } from '../../utils/dashboardHelper'
-import bannerMascot from '../../assets/dashboard/banner-campus-mascot.png'
+import bannerMascot from '../../assets/svg/background/banner-vku.jpg'
 import './AdminDashboard.css'
 
 const CIRCUMFERENCE = 2 * Math.PI * 36 // 226.19
@@ -175,9 +175,6 @@ export default function AdminDashboardPage() {
               <Crown size={22} className="banner-crown" />
               <span>Trang tổng quan quản trị</span>
             </h1>
-            <p className="a01-banner-subtitle">
-              Theo dõi hoạt động, quản lý người dùng và vận hành hệ thống School Lost &amp; Found theo dữ liệu thời gian thực.
-            </p>
           </div>
           <img src={bannerMascot} alt="Mascot Miu & Thư viện" className="a01-banner-img" />
         </section>
@@ -373,7 +370,7 @@ export default function AdminDashboardPage() {
                 <FileText size={18} />
                 <span>Tin đăng mới nhất</span>
               </div>
-              <Link to="/staff/review" className="a01-card-link">
+              <Link to="/admin/review" className="a01-card-link">
                 <span>Xem tất cả</span>
                 <ArrowRight size={14} />
               </Link>

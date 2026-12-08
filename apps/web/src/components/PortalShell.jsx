@@ -1,11 +1,9 @@
-import { useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import {
   Home,
   Search,
   Bell,
   Crown,
-  ChevronDown,
   Users,
   Layers,
   FileText,
@@ -18,6 +16,7 @@ import {
 } from 'lucide-react'
 import PublicHeader from './PublicHeader'
 import { useAuth } from '../contexts/useAuth'
+import { canUsePortal } from '../utils/portalPaths'
 import logoSrc from '../assets/svg/logo/school-lost-found-logo.svg'
 import adminAvatar from '../assets/dashboard/admin-avatar.svg'
 
@@ -25,8 +24,9 @@ const ADMIN_MENU = [
   { id: 'overview', label: 'Tổng quan', icon: Home, path: '/admin' },
   { id: 'users', label: 'Quản lý người dùng', icon: Users, path: '/admin/users' },
   { id: 'categories', label: 'Quản lý danh mục', icon: Layers, path: '/admin/categories' },
-  { id: 'review', label: 'Kiểm duyệt tin đăng', icon: FileText, path: '/staff/review' },
-  { id: 'claims', label: 'Quản lý yêu cầu & bàn giao', icon: Send, path: '/staff/claims' },
+  { id: 'review', label: 'Kiểm duyệt tin đăng', icon: FileText, path: '/admin/review' },
+  { id: 'claims', label: 'Quản lý yêu cầu nhận đồ', icon: Send, path: '/admin/claims' },
+  { id: 'handover', label: 'Xác nhận bàn giao', icon: PackageCheck, path: '/admin/handover' },
   { id: 'audit', label: 'Nhật ký hoạt động', icon: ShieldCheck, path: '/admin/audit' },
 ]
 
@@ -48,7 +48,6 @@ export default function PortalShell({
 }) {
   const { currentUser, isAuthenticated, loadingAuth, logout } = useAuth()
   const navigate = useNavigate()
-  const [roleMenuOpen, setRoleMenuOpen] = useState(false)
 
   const handleLogout = async () => {
     await logout()
@@ -66,11 +65,7 @@ export default function PortalShell({
     )
   }
 
-  const hasAccess =
-    isAuthenticated &&
-    (portal === 'admin'
-      ? currentUser.role === 'ADMIN'
-      : ['ADMIN', 'MODERATOR'].includes(currentUser.role))
+  const hasAccess = isAuthenticated && canUsePortal(currentUser, portal)
 
   if (!hasAccess) {
     return (
@@ -102,16 +97,12 @@ export default function PortalShell({
               ? 'Cổng quản trị và kiểm duyệt yêu cầu tài khoản Cán bộ (MODERATOR) hoặc Quản trị viên (ADMIN).'
               : portal === 'admin'
                 ? `Tài khoản hiện tại có vai trò ${currentUser.role}, chỉ ADMIN mới truy cập được cổng Quản trị.`
-                : `Tài khoản hiện tại có vai trò ${currentUser.role}, không thể truy cập cổng Kiểm duyệt.`}
+                : `Tài khoản hiện tại có vai trò ${currentUser.role}, chỉ Cán bộ hỗ trợ (MODERATOR) mới truy cập được cổng này.`}
           </p>
           <div style={{ display: 'flex', gap: 10, marginTop: 8, flexWrap: 'wrap', justifyContent: 'center' }}>
             {!isAuthenticated ? (
               <Link to="/login" className="slf-btn-primary">
                 Đăng nhập ngay
-              </Link>
-            ) : currentUser.role === 'MODERATOR' && portal === 'admin' ? (
-              <Link to="/staff" className="slf-btn-primary">
-                Chuyển sang cổng Cán bộ hỗ trợ
               </Link>
             ) : null}
             <Link to="/" className="slf-btn-secondary">
@@ -151,51 +142,22 @@ export default function PortalShell({
         </nav>
 
         <div className="a01-header-right">
-          <Link to="/staff/claims" className="a01-bell-btn" aria-label="Xem yêu cầu chờ xử lý">
+          <Link to={isAdminPortal ? '/admin/claims' : '/staff/claims'} className="a01-bell-btn" aria-label="Xem yêu cầu chờ xử lý">
             <Bell size={18} />
             {pendingCount > 0 && <span className="a01-bell-badge">{pendingCount}</span>}
           </Link>
 
-          <div className="a01-role-dropdown-container">
-            <button
-              type="button"
-              className={isAdminPortal ? 'a01-admin-role-pill' : 'm01-staff-role-pill'}
-              onClick={() => setRoleMenuOpen((prev) => !prev)}
-            >
-              {isAdminPortal ? (
-                <Crown size={14} className="crown-icon" />
-              ) : (
-                <span className="role-user-circle">
-                  <User size={13} />
-                </span>
-              )}
-              <span>{isAdminPortal ? 'Quản trị viên' : 'Cán bộ hỗ trợ'}</span>
-              <ChevronDown size={13} />
-            </button>
-
-            {roleMenuOpen && (
-              <div className="a01-role-menu">
-                {currentUser.role === 'ADMIN' && (
-                  <Link
-                    to="/admin"
-                    className={`a01-role-menu-item ${isAdminPortal ? 'active' : ''}`}
-                    onClick={() => setRoleMenuOpen(false)}
-                  >
-                    <Crown size={14} color="#D48806" />
-                    <span>Quản trị viên</span>
-                  </Link>
-                )}
-                <Link
-                  to="/staff"
-                  className={`a01-role-menu-item ${!isAdminPortal ? 'active' : ''}`}
-                  onClick={() => setRoleMenuOpen(false)}
-                >
-                  <User size={14} color="#2E7D32" />
-                  <span>Cán bộ hỗ trợ</span>
-                </Link>
-              </div>
+          {/* Mỗi tài khoản chỉ có một cổng: ADMIN dùng /admin, MODERATOR dùng /staff, nên chỉ hiển thị vai trò, không cho đổi cổng */}
+          <span className={isAdminPortal ? 'a01-admin-role-pill' : 'm01-staff-role-pill'}>
+            {isAdminPortal ? (
+              <Crown size={14} className="crown-icon" />
+            ) : (
+              <span className="role-user-circle">
+                <User size={13} />
+              </span>
             )}
-          </div>
+            <span>{isAdminPortal ? 'Quản trị viên' : 'Cán bộ hỗ trợ'}</span>
+          </span>
         </div>
       </header>
 

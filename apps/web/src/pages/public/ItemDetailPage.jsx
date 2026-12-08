@@ -9,6 +9,7 @@ import {
 import PublicHeader from '../../components/PublicHeader'
 import { ConfirmDialog, ImageLightboxDialog, ReasonDialog } from '../../components/ActionDialogs'
 import { useAuth } from '../../contexts/useAuth'
+import { getPortalBase, getPortalForRole } from '../../utils/portalPaths'
 import { resolveUploadUrl } from '../../services/apiClient'
 import { itemService } from '../../services/itemService'
 import { claimService } from '../../services/claimService'
@@ -999,7 +1000,7 @@ export default function ItemDetailPage() {
 
                     {item.itemType === 'FOUND' && (
                       <Link
-                        to={`/staff/claims?itemId=${item.id}`}
+                        to={`${getPortalBase(getPortalForRole(currentUser.role))}/claims?itemId=${item.id}`}
                         className="slf-btn-secondary"
                         style={{ width: '100%', textAlign: 'center', textDecoration: 'none' }}
                       >

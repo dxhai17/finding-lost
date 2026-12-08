@@ -20,6 +20,7 @@ import {
   ArrowLeft,
 } from 'lucide-react'
 import PortalShell from '../../components/PortalShell'
+import { canUsePortal, getPortalBase } from '../../utils/portalPaths'
 import { ImageLightboxDialog, ReasonDialog } from '../../components/ActionDialogs'
 import { useAuth } from '../../contexts/useAuth'
 import { resolveUploadUrl } from '../../services/apiClient'
@@ -40,14 +41,15 @@ const CLAIM_STATUS_CLASS = {
   WITHDRAWN: 'm03-status-rejected',
 }
 
-export default function ClaimsManagementPage() {
+export default function ClaimsManagementPage({ portal = 'staff' }) {
+  const portalBase = getPortalBase(portal)
   const { currentUser, isAuthenticated } = useAuth()
   const navigate = useNavigate()
   const [searchParams, setSearchParams] = useSearchParams()
   const itemIdFilter = searchParams.get('itemId') || ''
   const initialClaimId = searchParams.get('claimId')
   const initialTab = searchParams.get('tab') || 'pending'
-  const canAccess = isAuthenticated && ['ADMIN', 'MODERATOR'].includes(currentUser?.role)
+  const canAccess = isAuthenticated && canUsePortal(currentUser, portal)
 
   const [claims, setClaims] = useState([])
   const [loading, setLoading] = useState(true)
@@ -139,7 +141,7 @@ export default function ClaimsManagementPage() {
 
   return (
     <PortalShell
-      portal="staff"
+      portal={portal}
       activeMenu="claims"
       wrapperClass="m03-page-wrapper"
       bodyClass="m03-body"
@@ -152,9 +154,6 @@ export default function ClaimsManagementPage() {
               <Send size={22} className="banner-claim-icon" />
               Quản lý yêu cầu nhận đồ
             </h1>
-            <p className="a01-banner-subtitle">
-              Theo dõi, đối chiếu bằng chứng riêng tư (Proof Privacy) và xử lý yêu cầu nhận lại đồ của sinh viên.
-            </p>
           </div>
           <img src={bannerMascot} alt="" className="a01-banner-img" />
         </div>
@@ -511,7 +510,7 @@ export default function ClaimsManagementPage() {
                     {selectedClaim.status === 'PENDING' && (
                       <>
                         <Link
-                          to={`/staff/handover?claimId=${selectedClaim.id}`}
+                          to={`${portalBase}/handover?claimId=${selectedClaim.id}`}
                           className="m03-btn-accept"
                           style={{ textDecoration: 'none' }}
                         >
@@ -532,7 +531,7 @@ export default function ClaimsManagementPage() {
                     <button
                       type="button"
                       className="m03-btn-back"
-                      onClick={() => navigate('/staff')}
+                      onClick={() => navigate(portalBase)}
                     >
                       <ArrowLeft size={13} />
                       <span>Quay lại tổng quan</span>
