@@ -18,6 +18,7 @@ import {
   Eye,
 } from 'lucide-react'
 import PortalShell from '../../components/PortalShell'
+import { canUsePortal, getPortalBase } from '../../utils/portalPaths'
 import { ImageLightboxDialog, ReasonDialog } from '../../components/ActionDialogs'
 import { useAuth } from '../../contexts/useAuth'
 import { resolveUploadUrl } from '../../services/apiClient'
@@ -37,13 +38,14 @@ const PUB_BADGE = {
   REJECTED: { text: 'Đã từ chối', bg: '#FEE2E2', color: '#991B1B' },
 }
 
-export default function ItemModerationPage() {
+export default function ItemModerationPage({ portal = 'staff' }) {
+  const portalBase = getPortalBase(portal)
   const { currentUser, isAuthenticated } = useAuth()
   const navigate = useNavigate()
   const [searchParams] = useSearchParams()
   const initialItemId = searchParams.get('itemId')
   const initialTab = searchParams.get('tab') || 'all'
-  const canAccess = isAuthenticated && ['ADMIN', 'MODERATOR'].includes(currentUser?.role)
+  const canAccess = isAuthenticated && canUsePortal(currentUser, portal)
 
   const [items, setItems] = useState([])
   const [loading, setLoading] = useState(true)
@@ -138,7 +140,7 @@ export default function ItemModerationPage() {
     try {
       const updated = await itemService.updateItemVisibility(selectedItem.id, {
         publicationStatus: 'APPROVED',
-        reason: 'Cán bộ xác nhận hiển thị công khai',
+        reason: `${portal === 'admin' ? 'Quản trị viên' : 'Cán bộ'} xác nhận hiển thị công khai`,
       })
       setItems((prev) => prev.map((it) => (it.id === updated.id ? updated : it)))
       setFeedback({ type: 'success', text: `Đã duyệt / hiển thị tin #${updated.id} (${updated.title}).` })
@@ -175,7 +177,7 @@ export default function ItemModerationPage() {
 
   return (
     <PortalShell
-      portal="staff"
+      portal={portal}
       activeMenu="review"
       wrapperClass="m02-page-wrapper"
       bodyClass="m02-body"
@@ -188,9 +190,6 @@ export default function ItemModerationPage() {
               <ClipboardCheck size={22} className="banner-mod-icon" />
               Kiểm duyệt tin đăng
             </h1>
-            <p className="a01-banner-subtitle">
-              Xem xét, ẩn/hiện tin vi phạm mà vẫn giữ nguyên trạng thái nghiệp vụ (OPEN/CLOSED) và tự động ghi Audit Log.
-            </p>
           </div>
           <img src={bannerMascot} alt="" className="a01-banner-img" />
         </div>
@@ -501,7 +500,7 @@ export default function ItemModerationPage() {
                   <button
                     type="button"
                     className="m02-btn-back"
-                    onClick={() => navigate('/staff')}
+                    onClick={() => navigate(portalBase)}
                   >
                     <ArrowLeft size={13} />
                     <span>Tổng quan</span>

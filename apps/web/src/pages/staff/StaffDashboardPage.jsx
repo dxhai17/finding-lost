@@ -5,6 +5,7 @@ import {
   ChevronRight, Calendar, MapPin, Check, X, MoreHorizontal, User, LayoutGrid,
 } from 'lucide-react'
 import PortalShell from '../../components/PortalShell'
+import { canUsePortal } from '../../utils/portalPaths'
 import { ReasonDialog } from '../../components/ActionDialogs'
 import { useAuth } from '../../contexts/useAuth'
 import { adminService } from '../../services/adminService'
@@ -19,7 +20,7 @@ import './StaffDashboard.css'
 export default function StaffDashboardPage() {
   const { currentUser, isAuthenticated } = useAuth()
   const navigate = useNavigate()
-  const canAccess = isAuthenticated && ['ADMIN', 'MODERATOR'].includes(currentUser?.role)
+  const canAccess = isAuthenticated && canUsePortal(currentUser, 'staff')
 
   const [stats, setStats] = useState(null)
   const [items, setItems] = useState([])

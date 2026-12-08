@@ -17,6 +17,7 @@ import {
   CircleAlert,
 } from 'lucide-react'
 import PortalShell from '../../components/PortalShell'
+import { canUsePortal, getPortalBase } from '../../utils/portalPaths'
 import { ImageLightboxDialog, ReasonDialog } from '../../components/ActionDialogs'
 import { useAuth } from '../../contexts/useAuth'
 import { resolveUploadUrl } from '../../services/apiClient'
@@ -35,12 +36,13 @@ function getDefaultLocalDateTime() {
   return local.toISOString().slice(0, 16)
 }
 
-export default function ClaimVerificationHandoverPage() {
+export default function ClaimVerificationHandoverPage({ portal = 'staff' }) {
+  const portalBase = getPortalBase(portal)
   const { currentUser, isAuthenticated } = useAuth()
   const navigate = useNavigate()
   const [searchParams, setSearchParams] = useSearchParams()
   const claimIdParam = searchParams.get('claimId')
-  const canAccess = isAuthenticated && ['ADMIN', 'MODERATOR'].includes(currentUser?.role)
+  const canAccess = isAuthenticated && canUsePortal(currentUser, portal)
 
   const [pendingClaims, setPendingClaims] = useState([])
   const [claim, setClaim] = useState(null)
@@ -148,7 +150,7 @@ export default function ClaimVerificationHandoverPage() {
 
   return (
     <PortalShell
-      portal="staff"
+      portal={portal}
       activeMenu="handover"
       wrapperClass="m04-page-wrapper"
       bodyClass="m04-body"
@@ -169,7 +171,7 @@ export default function ClaimVerificationHandoverPage() {
         </div>
 
         <div className="m04-top-nav-row" style={{ flexWrap: 'wrap', gap: 12 }}>
-          <Link to="/staff/claims" className="m04-back-link">
+          <Link to={`${portalBase}/claims`} className="m04-back-link">
             ← Quay lại danh sách yêu cầu
           </Link>
 
@@ -245,7 +247,7 @@ export default function ClaimVerificationHandoverPage() {
             <p style={{ fontSize: 14, color: '#67786F', marginBottom: 16 }}>
               Bạn có thể quay lại danh sách yêu cầu để xem lịch sử các yêu cầu đã xử lý.
             </p>
-            <Link to="/staff/claims" className="slf-btn-primary">
+            <Link to={`${portalBase}/claims`} className="slf-btn-primary">
               Xem danh sách yêu cầu
             </Link>
           </div>
@@ -426,7 +428,7 @@ export default function ClaimVerificationHandoverPage() {
                       <div><strong>Ghi chú:</strong> {claim.handover.note}</div>
                     </div>
                   )}
-                  <Link to="/staff/claims" className="slf-btn-secondary" style={{ textAlign: 'center', textDecoration: 'none' }}>
+                  <Link to={`${portalBase}/claims`} className="slf-btn-secondary" style={{ textAlign: 'center', textDecoration: 'none' }}>
                     Quay lại danh sách yêu cầu
                   </Link>
                 </div>

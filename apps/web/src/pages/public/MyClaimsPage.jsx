@@ -111,9 +111,6 @@ export default function MyClaimsPage() {
               <Send size={22} />
               <span>Yêu cầu nhận đồ của tôi</span>
             </h1>
-            <p className="p02-banner-subtitle">
-              Theo dõi trạng thái xác minh bằng chứng riêng tư (Proof Privacy) và chủ động rút yêu cầu khi đang chờ xử lý.
-            </p>
           </div>
         </section>
 
