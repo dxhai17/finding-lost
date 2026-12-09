@@ -489,7 +489,7 @@
 /* 4 Items Grid */
 .p01-items-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 16px;
 }
 
@@ -538,7 +538,8 @@
 
 .p01-card-image-box {
   width: 100%;
-  height: 52px;
+  aspect-ratio: 1 / 1;
+  max-height: 150px; /* giới hạn chiều cao để thẻ gọn; ảnh contain nên vẫn thấy trọn ảnh */
   border-radius: 8px;
   overflow: hidden;
   background-color: #F8EFE3;
@@ -548,7 +549,8 @@
 .p01-card-image-box img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  display: block;
 }
 
 .p01-card-title {
@@ -575,3 +577,17 @@
   gap: 5px;
 }
 
+
+/* Lưới thẻ tin: ảnh vuông nên giảm số cột trên màn hình nhỏ để ảnh không bị quá bé */
+@media (max-width: 1024px) {
+  .p01-items-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .p01-items-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
