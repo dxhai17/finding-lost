@@ -35,7 +35,6 @@ const STAFF_MENU = [
   { id: 'review', label: 'Kiểm duyệt tin', icon: FileText, path: '/staff/review' },
   { id: 'claims', label: 'Quản lý yêu cầu nhận đồ', icon: Send, path: '/staff/claims' },
   { id: 'handover', label: 'Xác nhận bàn giao', icon: PackageCheck, path: '/staff/handover' },
-  { id: 'search', label: 'Tra cứu & tìm kiếm', icon: Search, path: '/search' },
 ]
 
 export default function PortalShell({
