@@ -157,6 +157,11 @@ export default function PortalShell({
             )}
             <span>{isAdminPortal ? 'Quản trị viên' : 'Cán bộ hỗ trợ'}</span>
           </span>
+
+          <button type="button" className="a01-logout-btn" onClick={handleLogout}>
+            <LogOut size={13} />
+            <span>Đăng xuất</span>
+          </button>
         </div>
       </header>
 
@@ -196,12 +201,6 @@ export default function PortalShell({
             })}
           </nav>
 
-          <div className="a01-sidebar-bottom">
-            <button type="button" className="a01-logout-btn" onClick={handleLogout}>
-              <LogOut size={16} />
-              <span>Đăng xuất</span>
-            </button>
-          </div>
         </aside>
 
         {children}
