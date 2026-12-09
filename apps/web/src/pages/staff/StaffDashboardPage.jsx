@@ -182,7 +182,8 @@ export default function StaffDashboardPage() {
             <ChevronRight size={16} className="m01-stat-arrow" />
           </button>
 
-          <button type="button" className="m01-stat-card" onClick={() => navigate('/search')} style={{ textAlign: 'left' }}>
+          {/* Chỉ hiển thị số liệu, không dẫn sang trang tra cứu /search */}
+          <div className="m01-stat-card m01-stat-card-static">
             <div className="m01-stat-left">
               <div className="a01-stat-icon-wrapper icon-wrap-green">
                 <Package size={20} />
@@ -192,8 +193,7 @@ export default function StaffDashboardPage() {
                 <span className="a01-stat-label">Tin đang công khai</span>
               </div>
             </div>
-            <ChevronRight size={16} className="m01-stat-arrow" />
-          </button>
+          </div>
 
           <button type="button" className="m01-stat-card" onClick={() => navigate('/staff/handover')} style={{ textAlign: 'left' }}>
             <div className="m01-stat-left">

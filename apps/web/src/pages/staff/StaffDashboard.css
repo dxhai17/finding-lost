@@ -83,6 +83,14 @@
   box-shadow: 0 4px 12px rgba(52, 68, 59, 0.06);
 }
 
+/* Thẻ chỉ hiển thị số liệu, không bấm được */
+.m01-stat-card-static,
+.m01-stat-card-static:hover {
+  transform: none;
+  box-shadow: 0 1px 4px rgba(52, 68, 59, 0.03);
+  cursor: default;
+}
+
 .m01-stat-left {
   display: flex;
   align-items: center;
