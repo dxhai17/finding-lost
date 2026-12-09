@@ -318,7 +318,9 @@ export default function ItemDetailPage() {
     if (!item) return null
 
     if (item.itemType === 'LOST') {
-      if (currentUser?.role === 'ADMIN' || currentUser?.role === 'MODERATOR') {
+      // Người đăng tin báo mất không thể tự báo nhặt được đồ của mình; Admin/Cán bộ không gửi báo cáo;
+      // tin đã giải quyết thì không nhận thêm báo cáo
+      if (isOwner || isStaff || item.businessStatus !== 'OPEN') {
         return null
       }
       return (
@@ -326,15 +328,16 @@ export default function ItemDetailPage() {
           <img src={claimBoxMascot} alt="" className="p03-cta-mascot-img" />
           <h3 className="p03-cta-title">Bạn nhặt được món đồ này?</h3>
           <p className="p03-cta-desc">
-            Đây là tin Báo mất. Hãy đăng tin nếu bạn nhặt được đồ hoặc liên hệ Phòng Công tác sinh viên để hỗ trợ bàn giao cho chủ nhân.
+            Gửi ảnh và mô tả món đồ bạn nhặt được. Chủ đồ sẽ nhận được thông báo để xác nhận có đúng món đã mất hay không.
           </p>
           <Link
-            to="/items/new?type=FOUND"
+            to={isAuthenticated ? `/found-reports/new/${item.id}` : '/login'}
+            state={isAuthenticated ? undefined : { from: `/found-reports/new/${item.id}` }}
             className="p03-btn-send-claim"
             style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}
           >
             <Send size={14} />
-            <span>Đăng tin nhặt được đồ</span>
+            <span>{isAuthenticated ? 'Gửi minh chứng nhặt được' : 'Đăng nhập để báo nhặt được'}</span>
           </Link>
         </div>
       )
