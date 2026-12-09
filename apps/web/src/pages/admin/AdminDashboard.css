@@ -214,29 +214,25 @@
   color: #FFFFFF;
 }
 
-.a01-sidebar-bottom {
-  margin-top: auto;
-  padding-top: 24px;
-}
-
+/* Nút đăng xuất trên header, bên phải nhãn vai trò (cùng kiểu với header trang người dùng) */
 .a01-logout-btn {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 10px 14px;
-  border-radius: 10px;
-  background-color: #FFF5F2;
-  border: 1px solid #FCD4CB;
-  color: #D64527;
-  font-size: 13.5px;
+  gap: 5px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid #FCA5A5;
+  background-color: #FEF2F2;
+  color: #B91C1C;
+  font-size: 12px;
   font-weight: 600;
   cursor: pointer;
-  width: 100%;
+  white-space: nowrap;
   transition: background-color 0.15s ease;
 }
 
 .a01-logout-btn:hover {
-  background-color: #FFEAE4;
+  background-color: #FEE2E2;
 }
 
 /* ---------------- Main Content ---------------- */
