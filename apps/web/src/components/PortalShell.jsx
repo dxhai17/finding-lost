@@ -2,7 +2,7 @@ import { Link, useNavigate } from 'react-router'
 import {
   Home,
   Search,
-  Bell,
+  Inbox,
   Crown,
   Users,
   Layers,
@@ -15,6 +15,7 @@ import {
   Lock,
 } from 'lucide-react'
 import PublicHeader from './PublicHeader'
+import NotificationBell from './NotificationBell'
 import { useAuth } from '../contexts/useAuth'
 import { canUsePortal } from '../utils/portalPaths'
 import logoSrc from '../assets/svg/logo/school-lost-found-logo.svg'
@@ -141,8 +142,14 @@ export default function PortalShell({
         </nav>
 
         <div className="a01-header-right">
-          <Link to={isAdminPortal ? '/admin/claims' : '/staff/claims'} className="a01-bell-btn" aria-label="Xem yêu cầu chờ xử lý">
-            <Bell size={18} />
+          <NotificationBell />
+          <Link
+            to={isAdminPortal ? '/admin/claims' : '/staff/claims'}
+            className="a01-bell-btn"
+            aria-label="Xem yêu cầu nhận đồ chờ xử lý"
+            title="Yêu cầu nhận đồ chờ xử lý"
+          >
+            <Inbox size={18} />
             {pendingCount > 0 && <span className="a01-bell-badge">{pendingCount}</span>}
           </Link>
 
