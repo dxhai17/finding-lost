@@ -4,6 +4,8 @@ import { PlusCircle, AlertCircle, Lock, ImagePlus, X } from 'lucide-react'
 import PublicHeader from '../../components/PublicHeader'
 import { useAuth } from '../../contexts/useAuth'
 import { itemService } from '../../services/itemService'
+import PastDateTimeInput from '../../components/PastDateTimeInput'
+import { getVnNowLocalValue, isLocalValueInFuture, localValueToIso } from '../../utils/vnDateTime'
 import './Home.css'
 
 export default function CreateItemPage() {
@@ -26,7 +28,8 @@ export default function CreateItemPage() {
   const [title, setTitle] = useState('')
   const [description, setDescription] = useState('')
   const [approximateLocation, setApproximateLocation] = useState('')
-  const [occurredAt, setOccurredAt] = useState(() => new Date().toISOString().slice(0, 16))
+  // Mặc định là thời điểm hiện tại theo giờ Việt Nam (GMT+7)
+  const [occurredAt, setOccurredAt] = useState(() => getVnNowLocalValue())
   const [selectedImages, setSelectedImages] = useState([])
   const [error, setError] = useState('')
   const [submitting, setSubmitting] = useState(false)
@@ -80,6 +83,10 @@ export default function CreateItemPage() {
   const handleSubmit = async (e) => {
     e.preventDefault()
     setError('')
+    if (!occurredAt || isLocalValueInFuture(occurredAt)) {
+      setError('Thời gian xảy ra không được vượt quá ngày giờ hiện tại (GMT+7)')
+      return
+    }
     setSubmitting(true)
     try {
       const created = await itemService.createItem({
@@ -88,7 +95,7 @@ export default function CreateItemPage() {
         title,
         description,
         approximateLocation,
-        occurredAt: new Date(occurredAt).toISOString(),
+        occurredAt: localValueToIso(occurredAt),
         files: selectedImages.map((img) => img.file),
       })
       navigate(`/items/${created.id}`)
@@ -236,7 +243,7 @@ export default function CreateItemPage() {
                   />
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 12 }}>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 12 }}>
                   <div>
                     <label style={{ display: 'block', fontSize: 12, fontWeight: 700, marginBottom: 5, color: '#374151' }}>
                       Khu vực mất / nhặt được *
@@ -254,13 +261,7 @@ export default function CreateItemPage() {
                     <label style={{ display: 'block', fontSize: 12, fontWeight: 700, marginBottom: 5, color: '#374151' }}>
                       Thời gian xảy ra *
                     </label>
-                    <input
-                      type="datetime-local"
-                      required
-                      value={occurredAt}
-                      onChange={(e) => setOccurredAt(e.target.value)}
-                      style={{ width: '100%', padding: '10px 12px', borderRadius: 10, border: '1px solid #CBD5E1', fontSize: 14 }}
-                    />
+                    <PastDateTimeInput required value={occurredAt} onChange={setOccurredAt} />
                   </div>
                 </div>
 

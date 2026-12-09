@@ -1,7 +1,10 @@
 const pool = require('../config/db');
 const { removeUploadedFiles, removeByPublicUrl } = require('../services/storage.service');
+const { parseVnDateTime, isInFuture } = require('../utils/dateTime');
 
 const isStaff = (user) => user && ['ADMIN', 'MODERATOR'].includes(user.role);
+
+const OCCURRED_AT_FUTURE_MESSAGE = 'Thời gian xảy ra không được vượt quá ngày giờ hiện tại (GMT+7)';
 
 // Xóa ảnh vừa upload lên Supabase Storage khi request bị từ chối / lỗi
 const cleanupUploadedFiles = (files = []) => {
@@ -417,14 +420,26 @@ const createItem = async (req, res) => {
       });
     }
 
-    const parsedDate = new Date(occurredAt);
-    if (Number.isNaN(parsedDate.getTime())) {
+    const parsedDate = parseVnDateTime(occurredAt);
+    if (!parsedDate) {
       cleanupUploadedFiles(uploadedFiles);
       return res.status(400).json({
         success: false,
         error: {
           code: 'VALIDATION_ERROR',
           message: 'occurredAt không đúng định dạng ngày giờ hợp lệ (ISO-8601)',
+        },
+      });
+    }
+
+    // Thời gian mất / nhặt được đồ không thể ở tương lai (so với giờ hiện tại GMT+7)
+    if (isInFuture(parsedDate)) {
+      cleanupUploadedFiles(uploadedFiles);
+      return res.status(400).json({
+        success: false,
+        error: {
+          code: 'VALIDATION_ERROR',
+          message: OCCURRED_AT_FUTURE_MESSAGE,
         },
       });
     }
@@ -844,13 +859,22 @@ const updateItem = async (req, res) => {
 
     let nextOccurredAt = existingItem.occurred_at;
     if (occurredAt !== undefined) {
-      const parsedDate = new Date(occurredAt);
-      if (Number.isNaN(parsedDate.getTime())) {
+      const parsedDate = parseVnDateTime(occurredAt);
+      if (!parsedDate) {
         return res.status(400).json({
           success: false,
           error: {
             code: 'VALIDATION_ERROR',
             message: 'occurredAt không đúng định dạng ngày giờ hợp lệ',
+          },
+        });
+      }
+      if (isInFuture(parsedDate)) {
+        return res.status(400).json({
+          success: false,
+          error: {
+            code: 'VALIDATION_ERROR',
+            message: OCCURRED_AT_FUTURE_MESSAGE,
           },
         });
       }

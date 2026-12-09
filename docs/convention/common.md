@@ -122,7 +122,10 @@ The backend converts `snake_case` (DB) to `camelCase` (API) in its `format...Row
 ```bash
 node -c apps/backend/src/app.js apps/backend/src/routes/*.js apps/backend/src/controllers/*.js apps/backend/src/middlewares/*.js apps/backend/src/services/*.js
 npm --prefix apps/web run lint && npm --prefix apps/web run build
+npm --prefix apps/backend test && npm --prefix apps/web test
 ```
+
+Unit tests use the built-in `node:test` runner (no extra dependency): backend tests live in `apps/backend/tests/*.test.js`, frontend tests for pure helpers sit next to the file as `*.test.js`.
 
 For DB changes: run the migration on a dev or local Supabase database first, then test the API.
 
