@@ -86,7 +86,7 @@ Every endpoint under `/api/v1` returns **one of** these two shapes:
 | 403 | `FORBIDDEN` | Missing role or not the resource owner |
 | 403 | `ACCOUNT_SUSPENDED` | Account is suspended |
 | 403 | `EMAIL_NOT_VERIFIED` | (new) Email not verified yet |
-| 404 | `<RESOURCE>_NOT_FOUND` | `ITEM_NOT_FOUND`, `CLAIM_NOT_FOUND`, `USER_NOT_FOUND`, `ROUTE_NOT_FOUND` |
+| 404 | `<RESOURCE>_NOT_FOUND` | `ITEM_NOT_FOUND`, `CLAIM_NOT_FOUND`, `USER_NOT_FOUND`, `FOUND_REPORT_NOT_FOUND`, `NOTIFICATION_NOT_FOUND`, `ROUTE_NOT_FOUND` |
 | 409 | `STATE_CONFLICT` | Invalid state transition (e.g. confirming a closed item) |
 | 409 | `EMAIL_EXISTS` | Email already registered |
 | 429 | `TOO_MANY_REQUESTS` | (new) OTP resend or failed-login limit exceeded |

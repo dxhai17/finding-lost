@@ -29,6 +29,8 @@ Request flow: `routes` → `middlewares` (auth, role, upload) → `controller` �
 | `services` | Talk to Supabase Storage, send email, create/verify OTPs, hold logic reused by several controllers | Touch `req` / `res` |
 | `utils` | Pure functions with no Express or DB dependency | Have side effects |
 
+Business rules that need no DB (input parsing, permission and state checks) live in `services/<module>.rules.js` as pure functions so they can be unit-tested; DB queries for a module live in `services/<module>.service.js`. Multi-step writes use `config/withTransaction.js`; controllers throw `HttpError` and answer with `sendCaughtError` (`utils/response.js`).
+
 A new module (e.g. found-item confirmation) gets its own `routes/<module>.routes.js` and `controllers/<module>.controller.js`, mounted in `app.js` under `/api/v1`.
 
 ## 2. Routes
@@ -145,6 +147,8 @@ Statuses are stored as `VARCHAR` with a comment listing the allowed values. Curr
 | `items.business_status` | `OPEN`, `RESERVED`, `CLOSED`, `RESOLVED` |
 | `claims.status` | `PENDING`, `ACCEPTED`, `REJECTED`, `WITHDRAWN` |
 | `users.status` | `ACTIVE`, `SUSPENDED` |
+| `found_reports.status` | `PENDING`, `CONFIRMED`, `REJECTED` |
+| `notifications.type` | `FOUND_REPORT_SUBMITTED`, `FOUND_REPORT_CONFIRMED`, `FOUND_REPORT_REJECTED`, `LOST_ITEM_RESOLVED` |
 
 When adding a status, update the comment in `schema.sql`, this table, and the constant in the controller. Every transition must check that the source state is valid.
 
