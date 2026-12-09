@@ -13,7 +13,14 @@ import { getPortalBase, getPortalForRole } from '../../utils/portalPaths'
 import { resolveUploadUrl } from '../../services/apiClient'
 import { itemService } from '../../services/itemService'
 import { claimService } from '../../services/claimService'
-import { getItemThumbnail, handleItemImageError, formatShortDate, formatDateTime } from '../../utils/itemImageHelper'
+import {
+  getItemThumbnail,
+  getItemDetailImage,
+  handleItemImageError,
+  handleItemDetailImageError,
+  formatShortDate,
+  formatDateTime,
+} from '../../utils/itemImageHelper'
 import claimBoxMascot from '../../assets/mascot/04_thung_do_hop_do.svg'
 import './Home.css'
 import './ExploreItems.css'
@@ -139,7 +146,7 @@ export default function ItemDetailPage() {
       : null
   const mainPhotoSrc = activeImage
     ? resolveUploadUrl(activeImage.storageUrl)
-    : getItemThumbnail(item)
+    : getItemDetailImage(item)
 
   const handleSaveEdit = async (e) => {
     e.preventDefault()
@@ -648,7 +655,7 @@ export default function ItemDetailPage() {
             <div className="p03-main-card">
               <div className="p03-gallery-col">
                 <div className="p03-main-photo-wrap" style={{ position: 'relative' }}>
-                  <img src={mainPhotoSrc} alt={item.title} className="p03-main-photo" style={{ objectFit: 'cover' }} onError={handleItemImageError} />
+                  <img src={mainPhotoSrc} alt={item.title} className="p03-main-photo" style={{ objectFit: 'cover' }} onError={handleItemDetailImageError} />
                   <button
                     type="button"
                     onClick={() => setLightboxUrl(mainPhotoSrc)}
@@ -695,7 +702,7 @@ export default function ItemDetailPage() {
                         <img
                           src={resolveUploadUrl(img.storageUrl)}
                           alt=""
-                          onError={handleItemImageError}
+                          onError={handleItemDetailImageError}
                           style={{ objectFit: 'cover', width: '100%', height: '100%', display: 'block' }}
                         />
                       </div>

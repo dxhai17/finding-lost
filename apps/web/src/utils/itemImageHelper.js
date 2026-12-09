@@ -1,22 +1,43 @@
 import { resolveUploadUrl } from '../services/apiClient'
 import placeholderImage from '../assets/mascot/13_buon.svg'
+import noImagePlaceholder from '../assets/mascot/13_buon_no_image.svg'
 
-// Ảnh mặc định khi tin đăng chưa có ảnh hoặc ảnh bị lỗi / mất
+// Ảnh mặc định ở trang chi tiết tin khi tin chưa có ảnh hoặc ảnh bị lỗi / mất
 export const ITEM_PLACEHOLDER_IMAGE = placeholderImage
 
-export function getItemThumbnail(item) {
-  if (item?.images && item.images.length > 0 && item.images[0].storageUrl) {
-    return resolveUploadUrl(item.images[0].storageUrl)
-  }
-  return ITEM_PLACEHOLDER_IMAGE
-}
+// Ảnh mặc định (mascot + chữ "Không có dữ liệu ảnh") cho thẻ tin ở các danh sách, trước khi mở chi tiết
+export const ITEM_NO_IMAGE_PLACEHOLDER = noImagePlaceholder
 
-// Dùng cho onError của <img>: ảnh tải lỗi (URL chết, file bị xóa) thì đổi sang ảnh mặc định
-export function handleItemImageError(event) {
+const getFirstImageUrl = (item) =>
+  item?.images && item.images.length > 0 && item.images[0].storageUrl
+    ? resolveUploadUrl(item.images[0].storageUrl)
+    : ''
+
+const applyFallback = (event, fallbackSrc) => {
   const img = event.currentTarget
   if (img.dataset.fallbackApplied) return
   img.dataset.fallbackApplied = 'true'
-  img.src = ITEM_PLACEHOLDER_IMAGE
+  img.src = fallbackSrc
+}
+
+// Ảnh đại diện của tin trong danh sách / thẻ tin
+export function getItemThumbnail(item) {
+  return getFirstImageUrl(item) || ITEM_NO_IMAGE_PLACEHOLDER
+}
+
+// Ảnh chính của tin ở trang / khung xem chi tiết
+export function getItemDetailImage(item) {
+  return getFirstImageUrl(item) || ITEM_PLACEHOLDER_IMAGE
+}
+
+// Dùng cho onError của <img> trong danh sách: ảnh tải lỗi (URL chết, file bị xóa) thì đổi sang ảnh mặc định
+export function handleItemImageError(event) {
+  applyFallback(event, ITEM_NO_IMAGE_PLACEHOLDER)
+}
+
+// Dùng cho onError của ảnh ở trang / khung xem chi tiết
+export function handleItemDetailImageError(event) {
+  applyFallback(event, ITEM_PLACEHOLDER_IMAGE)
 }
 
 export function formatShortDate(isoString) {

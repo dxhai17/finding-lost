@@ -23,7 +23,13 @@ import { ImageLightboxDialog, ReasonDialog } from '../../components/ActionDialog
 import { useAuth } from '../../contexts/useAuth'
 import { resolveUploadUrl } from '../../services/apiClient'
 import { itemService } from '../../services/itemService'
-import { getItemThumbnail, handleItemImageError, formatDateTime } from '../../utils/itemImageHelper'
+import {
+  getItemThumbnail,
+  getItemDetailImage,
+  handleItemImageError,
+  handleItemDetailImageError,
+  formatDateTime,
+} from '../../utils/itemImageHelper'
 import bannerMascot from '../../assets/dashboard/banner-staff-mascot.png'
 import '../admin/AdminDashboard.css'
 import './StaffDashboard.css'
@@ -123,7 +129,7 @@ export default function ItemModerationPage({ portal = 'staff' }) {
   const mainDetailImg =
     detailImages.length > 0
       ? resolveUploadUrl(detailImages[Math.min(activeImageIdx, detailImages.length - 1)]?.storageUrl)
-      : getItemThumbnail(selectedItem)
+      : getItemDetailImage(selectedItem)
 
   const handleToggleSelectAll = (checked) => {
     if (checked) {
@@ -405,7 +411,7 @@ export default function ItemModerationPage({ portal = 'staff' }) {
                   <div className="m02-main-image-box">
                     <img
                       src={mainDetailImg}
-                      onError={handleItemImageError}
+                      onError={handleItemDetailImageError}
                       alt={selectedItem.title}
                       className="m02-main-image"
                       style={{ cursor: 'pointer' }}
@@ -419,7 +425,7 @@ export default function ItemModerationPage({ portal = 'staff' }) {
                           key={img.id}
                           src={resolveUploadUrl(img.storageUrl)}
                           alt=""
-                          onError={handleItemImageError}
+                          onError={handleItemDetailImageError}
                           className={`m02-sub-thumb ${activeImageIdx === idx ? 'active' : ''}`}
                           onClick={() => setActiveImageIdx(idx)}
                         />

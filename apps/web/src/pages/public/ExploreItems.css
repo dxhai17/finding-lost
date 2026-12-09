@@ -348,7 +348,7 @@
 /* 8 Item Cards Grid */
 .p02-cards-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 14px;
 }
 
@@ -372,7 +372,8 @@
 
 .p02-card-img-box {
   width: 100%;
-  height: 56px;
+  aspect-ratio: 1 / 1;
+  max-height: 130px; /* giới hạn chiều cao để thẻ gọn; ảnh contain nên vẫn thấy trọn ảnh */
   border-radius: 8px;
   overflow: hidden;
   background-color: #F8EFE3;
@@ -382,7 +383,8 @@
 .p02-card-img-box img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  display: block;
 }
 
 .p02-card-item-title {
@@ -471,7 +473,7 @@
 .p02-list-card-img img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   display: block;
 }
 
@@ -682,5 +684,19 @@
     min-width: 34px;
     height: 34px;
     padding: 0 8px;
+  }
+}
+
+/* Lưới thẻ tin liên quan (trang chi tiết): ảnh vuông nên giảm số cột trên màn hình nhỏ */
+@media (max-width: 1024px) {
+  .p02-cards-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .p02-cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
   }
 }
