@@ -123,6 +123,11 @@ Irreversible actions (found-item confirmation, handover, account suspension) alw
 | `p03-` | Item detail |
 | `m01-` … `m04-` | Staff: dashboard, moderation, claims management, verification & handover |
 | `a01-` … `a04-` | Admin: dashboard, users, categories, audit log |
+| `p04-` | Report a lost item (`/lost-items/new`) |
+| `p05-` | Found-item flow: choose a lost post, submit evidence (`/found-reports/new…`) |
+| `p06-` | Found report detail (`/found-reports/:id`) |
+| `p07-` | Notifications (`/notifications`) |
+| `mf-` | Shared member form styles (`components/MemberForm.css`) |
 
   A new page takes the next number in its group (e.g. an email verification page is `p04-`, a new staff page is `m05-`). Add it to this table.
 - Class names: `<prefix><block>-<element>`, lowercase `kebab-case` (e.g. `p02-list-card`, `p02-pagination-wrap`).

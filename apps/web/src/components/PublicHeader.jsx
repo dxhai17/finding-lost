@@ -1,7 +1,8 @@
 import { Link, useLocation, useNavigate } from 'react-router'
-import { Home, Search, PlusCircle, Shield, LogOut, Send } from 'lucide-react'
+import { Home, Search, PackageSearch, HandHeart, Shield, LogOut, Send } from 'lucide-react'
 import logoSrc from '../assets/svg/logo/school-lost-found-logo.svg'
 import { useAuth } from '../contexts/useAuth'
+import NotificationBell from './NotificationBell'
 
 const ROLE_LABELS = {
   ADMIN: { text: 'ADMIN', bg: '#FEE2E2', color: '#991B1B' },
@@ -22,7 +23,8 @@ export default function PublicHeader() {
   const roleBadge = ROLE_LABELS[currentUser?.role] || null
   const isHome = location.pathname === '/'
   const isSearch = location.pathname.startsWith('/search') || location.pathname === '/items'
-  const isCreate = location.pathname === '/items/new'
+  const isReportLost = location.pathname === '/lost-items/new'
+  const isReportFound = location.pathname.startsWith('/found-reports/new')
   const isMyClaims = location.pathname === '/my-claims'
 
   return (
@@ -41,10 +43,16 @@ export default function PublicHeader() {
             <span>Tìm đồ</span>
           </Link>
           {!(currentUser?.role === 'ADMIN' || currentUser?.role === 'MODERATOR') && (
-            <Link to="/items/new" className={isCreate ? 'p01-header-nav-pill' : 'a01-nav-link'}>
-              <PlusCircle size={15} />
-              <span>Đăng tin</span>
-            </Link>
+            <>
+              <Link to="/lost-items/new" className={isReportLost ? 'p01-header-nav-pill' : 'a01-nav-link'}>
+                <PackageSearch size={15} />
+                <span>Báo mất đồ</span>
+              </Link>
+              <Link to="/found-reports/new" className={isReportFound ? 'p01-header-nav-pill' : 'a01-nav-link'}>
+                <HandHeart size={15} />
+                <span>Nhặt được đồ</span>
+              </Link>
+            </>
           )}
           {isAuthenticated && (
             <Link to="/my-claims" className={isMyClaims ? 'p01-header-nav-pill' : 'a01-nav-link'}>
@@ -63,6 +71,7 @@ export default function PublicHeader() {
           </>
         ) : (
           <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+            <NotificationBell />
             {(currentUser.role === 'ADMIN' || currentUser.role === 'MODERATOR') && (
               <Link
                 to={currentUser.role === 'ADMIN' ? '/admin' : '/staff'}

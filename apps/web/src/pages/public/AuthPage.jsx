@@ -38,7 +38,7 @@ export default function AuthPage({ defaultMode = 'login' }) {
       } else {
         await login(email, password)
       }
-      navigate('/')
+      navigate(location.state?.from || '/')
     } catch (err) {
       setError(err.message)
     } finally {

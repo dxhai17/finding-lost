@@ -3,8 +3,13 @@ import HomePage from '../pages/public/HomePage'
 import ExploreItemsPage from '../pages/public/ExploreItemsPage'
 import ItemDetailPage from '../pages/public/ItemDetailPage'
 import AuthPage from '../pages/public/AuthPage'
-import CreateItemPage from '../pages/public/CreateItemPage'
 import MyClaimsPage from '../pages/public/MyClaimsPage'
+import ReportLostItemPage from '../pages/public/lost-items/ReportLostItemPage'
+import ChooseLostItemPage from '../pages/public/found-reports/ChooseLostItemPage'
+import SubmitFoundReportPage from '../pages/public/found-reports/SubmitFoundReportPage'
+import FoundReportDetailPage from '../pages/public/found-reports/FoundReportDetailPage'
+import NotificationsPage from '../pages/public/notifications/NotificationsPage'
+import MemberOnlyRoute from './MemberOnlyRoute'
 import AdminDashboardPage from '../pages/admin/AdminDashboardPage'
 import UserManagementPage from '../pages/admin/UserManagementPage'
 import CategoryManagementPage from '../pages/admin/CategoryManagementPage'
@@ -16,14 +21,6 @@ import ClaimVerificationHandoverPage from '../pages/staff/ClaimVerificationHando
 
 import { useAuth } from '../contexts/useAuth'
 import { canUsePortal } from '../utils/portalPaths'
-
-function ProtectedCreateItemRoute() {
-  const { currentUser, loadingAuth } = useAuth()
-  if (!loadingAuth && (currentUser?.role === 'ADMIN' || currentUser?.role === 'MODERATOR')) {
-    return <Navigate to={currentUser.role === 'ADMIN' ? '/admin' : '/staff'} replace />
-  }
-  return <CreateItemPage />
-}
 
 // Mỗi tài khoản chỉ dùng cổng của mình: ADMIN ở /admin/*, MODERATOR ở /staff/*.
 // Vào nhầm cổng thì chuyển sang trang tương ứng của cổng đúng (giữ nguyên query như ?claimId=).
@@ -47,7 +44,13 @@ export default function AppRoutes() {
       <Route path="/register" element={<AuthPage defaultMode="register" />} />
       <Route path="/search" element={<ExploreItemsPage />} />
       <Route path="/items" element={<ExploreItemsPage />} />
-      <Route path="/items/new" element={<ProtectedCreateItemRoute />} />
+      {/* Trang đăng tin cũ (chọn LOST/FOUND) đã bỏ; link cũ không được rơi vào /items/:id */}
+      <Route path="/items/new" element={<Navigate to="/" replace />} />
+      <Route path="/lost-items/new" element={<MemberOnlyRoute><ReportLostItemPage /></MemberOnlyRoute>} />
+      <Route path="/found-reports/new" element={<MemberOnlyRoute><ChooseLostItemPage /></MemberOnlyRoute>} />
+      <Route path="/found-reports/new/:lostItemId" element={<MemberOnlyRoute><SubmitFoundReportPage /></MemberOnlyRoute>} />
+      <Route path="/found-reports/:reportId" element={<MemberOnlyRoute allowStaff><FoundReportDetailPage /></MemberOnlyRoute>} />
+      <Route path="/notifications" element={<MemberOnlyRoute allowStaff><NotificationsPage /></MemberOnlyRoute>} />
       <Route path="/my-claims" element={<MyClaimsPage />} />
       <Route path="/items/detail" element={<ItemDetailPage />} />
       <Route path="/items/:id" element={<ItemDetailPage />} />

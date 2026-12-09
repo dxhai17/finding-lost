@@ -114,7 +114,7 @@ export default function HomePage() {
         {!isStaffOrAdmin && (
           <>
             <section className="p01-quick-actions-grid">
-              <Link to="/items/new?type=LOST" className="p01-action-card-lost">
+              <Link to="/lost-items/new" className="p01-action-card-lost">
                 <div className="p01-action-left">
                   <img src={iconLostBackpack} alt="" className="p01-action-icon-img" />
                   <div className="p01-action-text">
@@ -127,7 +127,7 @@ export default function HomePage() {
                 </div>
               </Link>
 
-              <Link to="/items/new?type=FOUND" className="p01-action-card-found">
+              <Link to="/found-reports/new" className="p01-action-card-found">
                 <div className="p01-action-left">
                   <img src={iconFoundBox} alt="" className="p01-action-icon-img" />
                   <div className="p01-action-text">

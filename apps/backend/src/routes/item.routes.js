@@ -13,9 +13,6 @@ router.get('/items', optionalAuth, itemController.getItems);
 // Xem chi tiết 1 tin (chặn 403 nếu tin bị ẩn với người ngoài quyền)
 router.get('/items/:id', optionalAuth, itemController.getItemById);
 
-// Tạo tin đăng mới (bắt buộc đăng nhập, hỗ trợ upload kèm tối đa 5 ảnh)
-router.post('/items', verifyToken, handleItemImageUpload, itemController.createItem);
-
 // Upload thêm ảnh cho tin đăng đã tồn tại (chủ tin hoặc Admin/Moderator)
 router.post('/items/:id/images', verifyToken, handleItemImageUpload, itemController.uploadItemImages);
 

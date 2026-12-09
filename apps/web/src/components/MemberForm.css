@@ -1,0 +1,227 @@
+/* Kiểu dùng chung cho các trang thao tác của người dùng: đăng tin báo mất, báo nhặt được, xem báo cáo.
+   Tiền tố mf- (member form). */
+
+.mf-page {
+  max-width: 720px;
+  margin: 28px auto 48px;
+  padding: 0 16px;
+}
+
+.mf-page-wide {
+  max-width: 1080px;
+}
+
+.mf-card {
+  background: #FFFFFF;
+  border: 1px solid #E5ECE7;
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: 0 10px 30px rgba(31, 61, 43, 0.06);
+}
+
+.mf-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 6px;
+  font-size: 21px;
+  color: #1F3D2B;
+}
+
+.mf-subheading {
+  margin: 0 0 18px;
+  font-size: 13.5px;
+  color: var(--color-text-muted, #67786F);
+  line-height: 1.5;
+}
+
+.mf-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.mf-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+}
+
+.mf-label {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #374151;
+}
+
+.mf-input,
+.mf-select,
+.mf-textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #CBD5E1;
+  border-radius: 10px;
+  font-size: 14px;
+  font-family: inherit;
+  background: #FFFFFF;
+}
+
+.mf-textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+.mf-hint {
+  margin-top: 4px;
+  font-size: 11.5px;
+  color: #64748B;
+}
+
+.mf-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+.mf-alert-error {
+  background: #FEF2F2;
+  border: 1px solid #FECACA;
+  color: #B91C1C;
+}
+
+.mf-alert-success {
+  background: #F0FDF4;
+  border: 1px solid #BBF7D0;
+  color: #166534;
+}
+
+.mf-alert-info {
+  background: #F4F9F5;
+  border: 1px solid #DCE6DF;
+  color: #34443B;
+}
+
+.mf-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.mf-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 11px 18px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.mf-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.mf-btn-primary {
+  flex: 1;
+  background: #2E7D32;
+  color: #FFFFFF;
+}
+
+.mf-btn-danger {
+  background: #FEF2F2;
+  border-color: #FCA5A5;
+  color: #B91C1C;
+}
+
+.mf-btn-secondary {
+  background: #FFFFFF;
+  border-color: #CBD5E1;
+  color: #475569;
+}
+
+/* Ô chọn ảnh */
+.mf-image-picker-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border: 1px dashed #2E7D32;
+  border-radius: 10px;
+  background: #F4F9F5;
+  color: #2E7D32;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.mf-image-picker-btn.is-full {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.mf-image-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.mf-image-thumb {
+  position: relative;
+  width: 88px;
+  height: 88px;
+  border: 1px solid #CBD5E1;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #F8EFE3;
+}
+
+.mf-image-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.mf-image-remove {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 22px;
+  height: 22px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.75);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+/* Trạng thái rỗng / chưa đăng nhập */
+.mf-empty {
+  padding: 32px 16px;
+  text-align: center;
+  background: #F8FAFC;
+  border: 1px dashed #CBD5E1;
+  border-radius: 14px;
+  color: #475569;
+  font-size: 14px;
+}
+
+@media (max-width: 768px) {
+  .mf-card {
+    padding: 18px;
+  }
+}

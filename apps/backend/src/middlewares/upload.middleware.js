@@ -105,7 +105,13 @@ const handleClaimProofUpload = createImageUploadMiddleware('proofs', 'proof', [
   { name: 'images', maxCount: MAX_IMAGE_COUNT },
 ]);
 
+// Ảnh minh chứng của người nhặt được đồ gửi cho tin báo mất
+const handleFoundReportImageUpload = createImageUploadMiddleware('found-reports', 'found', [
+  { name: 'images', maxCount: MAX_IMAGE_COUNT },
+]);
+
 module.exports = {
   handleItemImageUpload,
   handleClaimProofUpload,
+  handleFoundReportImageUpload,
 };

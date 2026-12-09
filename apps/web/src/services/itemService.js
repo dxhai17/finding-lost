@@ -55,30 +55,6 @@ export const itemService = {
     }
   },
 
-  async createItem({ files = [], ...fields }) {
-    try {
-      if (files && files.length > 0) {
-        const compressedFiles = await compressImages(files)
-        const formData = new FormData()
-        Object.entries(fields).forEach(([key, val]) => {
-          if (val !== undefined && val !== null) {
-            formData.append(key, String(val))
-          }
-        })
-        compressedFiles.forEach((file) => {
-          formData.append('images', file)
-        })
-        const res = await apiClient.post('/items', formData)
-        return res.data.data
-      }
-
-      const res = await apiClient.post('/items', fields)
-      return res.data.data
-    } catch (error) {
-      throw new Error(getApiErrorMessage(error, 'Không thể đăng tin mới'), { cause: error })
-    }
-  },
-
   async uploadItemImages(itemId, files, visibility = 'PUBLIC') {
     try {
       const compressedFiles = await compressImages(files)

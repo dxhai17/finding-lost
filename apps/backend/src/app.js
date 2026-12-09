@@ -51,6 +51,9 @@ app.use('/api/v1/auth', require('./routes/auth.routes'));
 app.use('/api/v1', require('./routes/item.routes'));
 app.use('/api/v1', require('./routes/claim.routes'));
 app.use('/api/v1/admin', require('./routes/admin.routes'));
+app.use('/api/v1', require('./routes/lostItem.routes'));
+app.use('/api/v1', require('./routes/foundReport.routes'));
+app.use('/api/v1', require('./routes/notification.routes'));
 
 // 4. Xử lý 404 khi gọi sai đường dẫn (Tương thích Express 5)
 app.use((req, res) => {
