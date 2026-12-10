@@ -4,6 +4,7 @@ import { AlertCircle, PackageSearch } from 'lucide-react'
 import PublicHeader from '../../../components/PublicHeader'
 import PastDateTimeInput from '../../../components/PastDateTimeInput'
 import ImagePickerField from '../../../components/ImagePickerField'
+import { NoticeDialog } from '../../../components/ActionDialogs'
 import { itemService } from '../../../services/itemService'
 import { lostItemService } from '../../../services/lostItemService'
 import { getVnNowLocalValue, isLocalValueInFuture, localValueToIso } from '../../../utils/vnDateTime'
@@ -21,6 +22,7 @@ export default function ReportLostItemPage() {
   const [images, setImages] = useState([])
   const [error, setError] = useState('')
   const [submitting, setSubmitting] = useState(false)
+  const [missingImageOpen, setMissingImageOpen] = useState(false)
 
   useEffect(() => {
     let cancelled = false
@@ -44,6 +46,11 @@ export default function ReportLostItemPage() {
   const handleSubmit = async (e) => {
     e.preventDefault()
     setError('')
+    // Tin báo mất bắt buộc có ít nhất 1 ảnh (backend cũng kiểm tra lại)
+    if (images.length === 0) {
+      setMissingImageOpen(true)
+      return
+    }
     if (isLocalValueInFuture(occurredAt)) {
       setError('Thời gian bị mất không được vượt quá ngày giờ hiện tại (GMT+7)')
       return
@@ -117,7 +124,7 @@ export default function ReportLostItemPage() {
               </div>
             </div>
 
-            <ImagePickerField label="Hình ảnh món đồ (không bắt buộc)" value={images} onChange={setImages} onLimit={setError} />
+            <ImagePickerField label="Hình ảnh món đồ *" value={images} onChange={setImages} onLimit={setError} />
 
             <div className="mf-actions">
               <button type="submit" className="mf-btn mf-btn-primary" disabled={submitting || categories.length === 0}>
@@ -128,6 +135,13 @@ export default function ReportLostItemPage() {
           </form>
         </div>
       </main>
+
+      <NoticeDialog
+        open={missingImageOpen}
+        title="Thiếu ảnh món đồ"
+        message="Vui lòng tải lên ít nhất 1 ảnh món đồ bị mất để người nhặt được dễ đối chiếu, sau đó bấm Đăng tin lại."
+        onClose={() => setMissingImageOpen(false)}
+      />
     </div>
   )
 }
