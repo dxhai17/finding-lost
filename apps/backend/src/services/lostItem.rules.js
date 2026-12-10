@@ -3,6 +3,7 @@ const { parseVnDateTime, isInFuture } = require('../utils/dateTime');
 const { parsePositiveId, readRequiredText } = require('../utils/validation');
 
 const MAX_IMAGES = 5;
+const MISSING_IMAGE_MESSAGE = 'Vui lòng tải lên ít nhất 1 ảnh món đồ bị mất';
 
 // Trả { value } hoặc { error }
 const parseLostItemInput = (body = {}, imageCount = 0) => {
@@ -22,6 +23,7 @@ const parseLostItemInput = (body = {}, imageCount = 0) => {
   if (!occurredAt) return { error: 'Thời gian bị mất không hợp lệ' };
   if (isInFuture(occurredAt)) return { error: 'Thời gian bị mất không được vượt quá ngày giờ hiện tại (GMT+7)' };
 
+  if (imageCount < 1) return { error: MISSING_IMAGE_MESSAGE };
   if (imageCount > MAX_IMAGES) return { error: `Chỉ được tải lên tối đa ${MAX_IMAGES} ảnh` };
 
   return { value: { categoryId, title, description, approximateLocation, occurredAt } };
@@ -29,5 +31,6 @@ const parseLostItemInput = (body = {}, imageCount = 0) => {
 
 module.exports = {
   MAX_IMAGES,
+  MISSING_IMAGE_MESSAGE,
   parseLostItemInput,
 };

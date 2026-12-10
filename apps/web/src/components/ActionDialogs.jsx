@@ -226,6 +226,45 @@ export function ConfirmDialog({
   )
 }
 
+// Hộp thoại chỉ để thông báo, một nút đóng
+export function NoticeDialog({ open, title, message, closeLabel = 'Đã hiểu', onClose }) {
+  const titleId = useId()
+  const dialogRef = useRef(null)
+
+  useModalDialogSync(open, dialogRef, onClose)
+
+  return (
+    <dialog
+      ref={dialogRef}
+      className="slf-dialog"
+      aria-labelledby={titleId}
+      onCancel={(e) => {
+        e.preventDefault()
+        onClose()
+      }}
+    >
+      <div className="slf-dialog-inner">
+        <div className="slf-dialog-header">
+          <h2 id={titleId} className="slf-dialog-title">
+            {title}
+          </h2>
+          <button type="button" className="slf-dialog-close" onClick={onClose} aria-label="Đóng hộp thoại">
+            <X size={16} />
+          </button>
+        </div>
+
+        <p style={{ fontSize: 14, color: '#34443B', lineHeight: 1.5 }}>{message}</p>
+
+        <div className="slf-dialog-actions">
+          <button type="button" className="slf-btn-primary" autoFocus onClick={onClose}>
+            {closeLabel}
+          </button>
+        </div>
+      </div>
+    </dialog>
+  )
+}
+
 export function ImageLightboxDialog({ imageUrl, title = 'Ảnh minh chứng đối chiếu', onClose }) {
   const titleId = useId()
   const dialogRef = useRef(null)
